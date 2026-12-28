@@ -38,7 +38,7 @@ defmodule CloudflareAccessEx.Test.Simulator do
   end
 
   def domain() do
-    TestServer.url()
+    TestServer.HTTP.url()
   end
 
   def audience(opts \\ []) do
@@ -57,7 +57,8 @@ defmodule CloudflareAccessEx.Test.Simulator do
   end
 
   def start_test_server(jwks) do
-    TestServer.add("/cdn-cgi/access/certs",
+    TestServer.HTTP.handle(
+      path: "/cdn-cgi/access/certs",
       to: fn conn ->
         Plug.Conn.send_resp(
           conn,
@@ -71,7 +72,8 @@ defmodule CloudflareAccessEx.Test.Simulator do
   end
 
   def start_broken_test_server do
-    TestServer.add("/cdn-cgi/access/certs",
+    TestServer.HTTP.handle(
+      path: "/cdn-cgi/access/certs",
       to: fn conn ->
         Plug.Conn.send_resp(
           conn,
