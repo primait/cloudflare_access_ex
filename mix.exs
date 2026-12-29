@@ -51,7 +51,7 @@ defmodule CloudflareAccessEx.MixProject do
       {:joken, "~> 2.6"},
       {:joken_jwks, "~> 1.8"},
       {:plug, "~> 1.14"},
-      {:test_server, "~> 0.1.13", only: :test}
+      {:test_server, "~> 1.0.1", only: :test}
     ]
   end
 
